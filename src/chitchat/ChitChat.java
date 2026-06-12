@@ -73,10 +73,10 @@ public class ChitChat {
         if (loggedIn) {
             System.out.println("Welcome to QuickChat.");
             int choice = 0;
-            
-            // Loop until user selects 3 (Quit) to keep the app running
-            while (choice != 3) {
-                System.out.println("\n1. Send Messages\n2. View Sent Messages\n3. Quit");
+
+            // Loop until user selects 4 (Quit) to keep the app running
+            while (choice != 4) {
+                System.out.println("\n1. Send Messages\n2. View Sent Messages\n3. Stored Messages\n4. Quit");
                 System.out.print("Enter choice: ");
                 choice = input.nextInt();
                 input.nextLine(); // Consume newline for scanner buffer
@@ -91,11 +91,11 @@ public class ChitChat {
                         // Loop through based on the count the user provided
                         for (int i = 0; i < numMessages; i++) {
                             System.out.println("\nEntering details for message " + (i + 1));
-                            
+
                             System.out.print("Enter Recipient Number: ");
                             String call = input.nextLine();
                             String validCall = msg.checkCallNumber(call);
-                            
+
                             // Validate phone logic from Message class
                             if (validCall.equals("Invalid call number")) {
                                 System.out.println("Invalid call number.");
@@ -112,9 +112,9 @@ public class ChitChat {
 
                             // Pass 'i + 1' as the current message counter for the hash
                             String hash = msg.createMessageHash(id, i + 1, text);
-                            
+
                             System.out.println("Hash generated: " + hash);
-                            
+
                             // Ask for action choice until valid
                             int action = 0;
                             while (action < 1 || action > 3) {
@@ -122,7 +122,7 @@ public class ChitChat {
                                 action = input.nextInt();
                                 input.nextLine();
                             }
-                            System.out.println(msg.storeMessage(action, validCall, text, hash));
+                            System.out.println(msg.storeMessage(action, id, validCall, text, hash));
                         }
                         break;
 
@@ -132,7 +132,58 @@ public class ChitChat {
                         break;
 
                     case 3:
-                        System.out.println("Quit");  
+                        // Stored Messages sub-menu
+                        msg.loadStoredMessagesFromJson();  // refresh from file
+                        int subChoice = 0;
+                        while (subChoice != 7) {
+                            System.out.println("\n1. Display sender and recipient of all stored messages");
+                            System.out.println("2. Display the longest stored message");
+                            System.out.println("3. Search for a message ID");
+                            System.out.println("4. Search messages by recipient");
+                            System.out.println("5. Delete a message using message hash");
+                            System.out.println("6. Display full report");
+                            System.out.println("7. Back");
+                            System.out.print("Enter choice: ");
+                            subChoice = input.nextInt();
+                            input.nextLine();
+
+                            switch (subChoice) {
+                                case 1:
+                                    msg.displayStoredSenderRecipient();
+                                    break;
+                                case 2:
+                                    System.out.println(msg.displayLongestMessage());
+                                    break;
+                                case 3:
+                                    System.out.print("Enter Message ID to search: ");
+                                    String searchID = input.nextLine();
+                                    System.out.println(msg.searchByMessageID(searchID));
+                                    break;
+                                case 4:
+                                    System.out.print("Enter recipient number to search: ");
+                                    String recipient = input.nextLine();
+                                    msg.searchByRecipient(recipient);
+                                    break;
+                                case 5:
+                                    System.out.print("Enter message hash to delete: ");
+                                    String delHash = input.nextLine();
+                                    System.out.println(msg.deleteByHash(delHash));
+                                    break;
+                                case 6:
+                                    msg.displayReport();
+                                    break;
+                                case 7:
+                                    System.out.println("Returning to main menu...");
+                                    break;
+                                default:
+                                    System.out.println("Invalid choice. Please enter 1, 2, or 3.");
+                                    break;
+                            }
+                        }
+                        break;
+
+                    case 4:
+                        System.out.println("Quit");
                         break;
 
                     default:

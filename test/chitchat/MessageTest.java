@@ -30,14 +30,14 @@ public class MessageTest {
         assertEquals("Invalid call number", msg.checkCallNumber("+27712345678")); 
     }
 
-    @Test
-    public void testStoreMessage() {
-        // Updated to match return strings in your Message.java
-        assertEquals("Message successfully sent", msg.storeMessage(1, "0712345678", "Hi", "hash"));
-        assertEquals("Press 0 to delete the message", msg.storeMessage(2, "0712345678", "Hi", "hash"));
-        assertEquals("Message successfully stored", msg.storeMessage(3, "0712345678", "Hi", "hash"));
-        assertEquals("Invalid choice.", msg.storeMessage(99, "0712345678", "Hi", "hash"));
-    }
+   @Test
+public void testStoreMessage() {
+    // Updated to match return strings in your Message.java
+    assertEquals("Message successfully sent", msg.storeMessage(1, "ID1", "0712345678", "Hi", "hash"));
+    assertEquals("Press 0 to delete the message", msg.storeMessage(2, "ID1", "0712345678", "Hi", "hash"));
+    assertEquals("Message successfully stored", msg.storeMessage(3, "ID1", "0712345678", "Hi", "hash"));
+    assertEquals("Invalid choice.", msg.storeMessage(99, "ID1", "0712345678", "Hi", "hash"));
+}
 
     @Test
     public void testStoreMessageAsJson() {
